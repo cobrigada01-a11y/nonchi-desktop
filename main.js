@@ -50,7 +50,7 @@ function createWindow() {
     height: 860,
     minWidth: 900,
     minHeight: 600,
-    title: "Nonchi Markaz",
+    title: "Nonchi",
     backgroundColor: "#141614",
     icon: path.join(__dirname, "build", "icon.png"),
     show: false,

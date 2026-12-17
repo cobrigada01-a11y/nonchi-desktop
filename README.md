@@ -1,4 +1,4 @@
-# Nonchi Markaz — desktop ilova (Windows + macOS)
+# Nonchi — desktop ilova (Windows + macOS)
 
 Electron. nonchi.uz/markaz ni alohida oynada ochadi (o'z belgisi, menyu, bitta nusxa; begona havolalar tizim brauzerida).
 
@@ -9,3 +9,11 @@ Electron. nonchi.uz/markaz ni alohida oynada ochadi (o'z belgisi, menyu, bitta n
   Imzo: Apple Developer $99/yil (notarization); Windows — Microsoft Store (yakka dasturchiga tekin) yoki kod sertifikati.
 - Google kirishi ilova ichida: user-agent'dan Electron belgisi olib tashlangan. Google bloklasa — tizim brauzeri + `nonchi://`
   orqali qaytarish (protokol ro'yxatga olingan, server qismi keyin).
+
+## Reliz (avtomatik)
+`git tag v1.0.1 && git push --tags` → GitHub Actions (`.github/workflows/reliz.yml`) Windows `.exe` va macOS universal `.dmg`
+ni yig'ib Release'ga qo'yadi. Sayt havolalari doim oxirgi relizga:
+- https://github.com/cobrigada01-a11y/nonchi-desktop/releases/latest/download/Nonchi-mac.dmg
+- https://github.com/cobrigada01-a11y/nonchi-desktop/releases/latest/download/Nonchi-Windows-Setup.exe
+Imzosiz: macOS birinchi ochishda «Tizim sozlamalari → Maxfiylik va xavfsizlik → Baribir ochish»; Windows SmartScreen'da
+«Batafsil → Baribir ishga tushirish». Imzo: Apple Developer $99/yil, Windows — Microsoft Store (bepul) yoki sertifikat.

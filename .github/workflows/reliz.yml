@@ -1,0 +1,30 @@
+name: reliz
+# v* teg qo'yilganda Windows (.exe) va macOS (universal .dmg) yig'iladi va GitHub Release'ga qo'yiladi.
+# nonchi.uz/yuklab-olish havolalari: releases/latest/download/Nonchi-mac.dmg va Nonchi-Windows-Setup.exe
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            cmd: npx electron-builder --mac --publish always
+          - os: windows-latest
+            cmd: npx electron-builder --win --publish always
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: ${{ matrix.cmd }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
