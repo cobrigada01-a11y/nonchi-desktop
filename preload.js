@@ -1,3 +1,7 @@
-// Sahifaga hech qanday Node imkoniyati berilmaydi (xavfsizlik). Faqat ilova ekanini bildiruvchi belgi.
-const { contextBridge } = require("electron");
-contextBridge.exposeInMainWorld("nonchiDesktop", { platform: process.platform, version: "1.0.0" });
+// Sahifaga Node imkoniyati berilmaydi (xavfsizlik). Faqat korxona tanlash uchun ikki chaqiruv.
+const { contextBridge, ipcRenderer } = require("electron");
+contextBridge.exposeInMainWorld("nonchiDesktop", {
+  platform: process.platform,
+  openCompany: (slug) => ipcRenderer.invoke("open-company", slug),
+  openMarkaz: () => ipcRenderer.invoke("open-markaz"),
+});

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self'">
+<title>Nonchi</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0B1220; color: #F4F6FA;
+         font: 16px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { width: min(420px, 90vw); }
+  img { width: 72px; height: 72px; border-radius: 18px; }
+  h1 { font-size: 26px; margin: 20px 0 6px; letter-spacing: -0.02em; }
+  p { color: #A8B2C3; margin: 0 0 22px; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  .row { display: flex; align-items: center; border: 1px solid #2A3550; border-radius: 12px; background: #111A2E; }
+  .row:focus-within { border-color: #4C7DFF; }
+  input { flex: 1; min-width: 0; background: transparent; border: 0; color: inherit; font: inherit; padding: 14px; outline: none; }
+  .suffix { color: #A8B2C3; padding-right: 14px; }
+  button { width: 100%; margin-top: 16px; padding: 14px; border: 0; border-radius: 12px; background: #2F6BFF; color: #fff;
+           font: inherit; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .err { color: #FF8A8A; min-height: 22px; margin-top: 10px; font-size: 14px; }
+  .team { margin-top: 28px; text-align: center; font-size: 14px; }
+  .team a { color: #A8B2C3; }
+</style>
+</head>
+<body>
+<main>
+  <img src="build/icon.png" alt="">
+  <h1>Nonchi'ga xush kelibsiz</h1>
+  <p>Korxonangiz manzilini yozing — tizimingiz shu yerda ochiladi. Manzilni rahbaringiz beradi.</p>
+  <form id="f">
+    <label for="slug">Korxona manzili</label>
+    <div class="row"><input id="slug" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="masalan: korxona" maxlength="40"><span class="suffix">.nonchi.uz</span></div>
+    <div class="err" id="err" role="alert"></div>
+    <button id="go" type="submit" disabled>Ochish</button>
+  </form>
+  <div class="team"><a href="#" id="team">Nonchi jamoasi uchun kirish (Markaz)</a></div>
+</main>
+<script src="start.js"></script>
+</body>
+</html>

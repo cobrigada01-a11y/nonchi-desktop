@@ -19,11 +19,37 @@
   "build": {
     "appId": "uz.nonchi.markaz",
     "productName": "Nonchi Markaz",
-    "directories": { "buildResources": "build", "output": "dist" },
-    "files": ["main.js", "preload.js", "package.json"],
-    "mac": { "category": "public.app-category.business", "icon": "build/icon.png" },
-    "win": { "icon": "build/icon.png" },
-    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "Nonchi Markaz" },
-    "protocols": [{ "name": "Nonchi Markaz", "schemes": ["nonchi"] }]
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "start.html",
+      "start.js",
+      "build/icon.png",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Nonchi Markaz"
+    },
+    "protocols": [
+      {
+        "name": "Nonchi Markaz",
+        "schemes": [
+          "nonchi"
+        ]
+      }
+    ]
   }
 }
