@@ -1,0 +1,29 @@
+{
+  "name": "nonchi-markaz",
+  "productName": "Nonchi Markaz",
+  "version": "1.0.0",
+  "description": "Nonchi Markaz — jamoa ilovasi (Windows va macOS)",
+  "main": "main.js",
+  "author": "Nonchi",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "uz.nonchi.markaz",
+    "productName": "Nonchi Markaz",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "files": ["main.js", "preload.js", "package.json"],
+    "mac": { "category": "public.app-category.business", "icon": "build/icon.png" },
+    "win": { "icon": "build/icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "Nonchi Markaz" },
+    "protocols": [{ "name": "Nonchi Markaz", "schemes": ["nonchi"] }]
+  }
+}
